@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cf-ai-voice-agent",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-11-01",
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "assets": { "directory": "public", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CHAT_MEMORY", "class_name": "ChatMemory" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_classes": ["ChatMemory"] }
+  ],
+  "workflows": [
+    {
+      "name": "agent-workflow",
+      "binding": "AGENT_WORKFLOW",
+      "class_name": "AgentWorkflow"
+    }
+  ]
+}

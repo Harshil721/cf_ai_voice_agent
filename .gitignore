@@ -1,0 +1,10 @@
+node_modules
+.wrangler
+dist
+.swr
+.vscode
+.DS_Store
+*.log
+.pnpm-store
+.pnp.*
+.pnpm-debug.log*

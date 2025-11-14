@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloudflare Edge Agent (Chat + Voice)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Cloudflare Edge Agent</h1>
+    <p class="sub">LLM on Workers AI • Memory via Durable Objects • Optional Workflows</p>
+  </header>
+
+  <main>
+    <section id="chat">
+      <div id="log" aria-live="polite"></div>
+
+      <form id="form">
+        <input id="input" type="text" placeholder="Ask me anything..." autocomplete="off" />
+        <button type="submit">Send</button>
+        <button id="mic" type="button" title="Hold to record">🎤</button>
+      </form>
+      <div id="status"></div>
+    </section>
+
+    <aside>
+      <h3>Memory</h3>
+      <button id="refresh">Refresh History</button>
+      <button id="reset">Reset</button>
+      <pre id="history"></pre>
+
+      <h3>Workflow (optional demo)</h3>
+      <button id="runWorkflow">Trigger Workflow</button>
+      <pre id="wfStatus"></pre>
+    </aside>
+  </main>
+
+  <footer>
+    <a href="https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/" target="_blank">Llama&nbsp;3.3&nbsp;70B</a> •
+    <a href="https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/" target="_blank">Whisper Large v3 Turbo</a>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
